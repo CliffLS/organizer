@@ -1,0 +1,46 @@
+.dialog {
+  top: 0;
+  margin-top: 5rem;
+  background-color: rgb(240, 255, 255);
+  color: black;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 0 3rem #0005;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.task {
+  text-align: center;
+  margin-left: 5rem;
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid black;
+  border-radius: 1rem;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: rgb(53, 205, 255);
+
+  .taskTitle {
+    font-size: 110%;
+    font-weight: 600;
+  }
+}
+.subtask {
+  text-align: left;
+  display: flex;
+  gap: 1rem;
+}
+.toDo {
+  text-align: left;
+}
+
+.inputRow {
+  display: flex;
+  gap: 1rem;
+}
