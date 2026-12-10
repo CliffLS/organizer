@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Dialog } from "./Dialog";
+import { TaskDialog } from "./TaskDialog";
 import { calculateDate } from "./dates";
 import { DueDate } from "./DueDate";
 import type { Category } from "./Category";
@@ -9,15 +9,15 @@ export interface Task {
   interval?: number;
   subtasks: Task[];
   dueDate?: Date;
-  difficulty?: number;
+  effort: number;
+  categories: Category[];
 }
+
 interface TaskProps {
   task: Task;
   isSubtask?: boolean;
   modifying?: boolean;
-  difficulty?: number;
   dueDate?: Date;
-  category?: Category;
   onDelete: () => void;
   onUpdate: (task: Task) => void;
 }
@@ -28,7 +28,6 @@ export function Task({
   onDelete,
   isSubtask,
   modifying,
-  difficulty,
   onUpdate,
 }: TaskProps) {
   const [dialogIsOpen, setDialogOpen] = useState(false);
@@ -38,13 +37,12 @@ export function Task({
         <p className="taskTitle">{task.name}</p>
         {task.dueDate !== undefined && <DueDate date={task.dueDate} />}
         <br />
-        {task.difficulty !== undefined && <>for {task.difficulty} spoons</>}
+        {task.effort !== undefined && <>for {task.effort} spoons</>}
         <br />
 
         {task.subtasks.map((subtask) => (
           <Task
             task={subtask}
-            difficulty={difficulty}
             modifying={modifying}
             onUpdate={() => {}}
             onDelete={() => {
@@ -96,9 +94,8 @@ export function Task({
           </button>
         )}
       </div>
-      <Dialog
+      <TaskDialog
         open={dialogIsOpen}
-        categoryMode={false}
         onCancel={() => {
           setDialogOpen(false);
         }}
@@ -106,7 +103,7 @@ export function Task({
           onUpdate({ ...task, subtasks: [...task.subtasks, newTask] });
           setDialogOpen(false);
         }}
-      ></Dialog>
+      />
     </>
   );
 }

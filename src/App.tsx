@@ -1,17 +1,22 @@
 import { useState } from "react";
 import "./App.css";
+import { TaskDialog } from "./TaskDialog";
+import { CategoryDialog } from "./CategoryDialog";
+import { Category } from "./Category";
 import { Task } from "./Task";
-import { Dialog } from "./Dialog";
 
 function App() {
   //useState(Ein Element = Startwert) gibt ein Array zurück mit 2 Elementen: count, setCount
   //2. variable mit set anfangen -> verändert den State
 
-  const [dialogIsOpen, setDialogOpen] = useState(false);
+  const [taskDialogIsOpen, setTaskDialogOpen] = useState(false);
+  const [categoryDialogIsOpen, setCategoryDialogOpen] = useState(false);
   const [modifyingMode, setModifyingMode] = useState(false);
   const [myTasks, setMyTasks] = useState<Task[]>([]);
+  const [availableCategories, setAvailableCategories] = useState<Category[]>(
+    [],
+  );
   const [categoryMode, setCategoryMode] = useState(false);
-
   return (
     <>
       {/*<button id="button" onClick={() => setCount(count + 1)}>
@@ -28,7 +33,7 @@ function App() {
           <button
             type="button"
             className="button"
-            onClick={() => setDialogOpen(true)}
+            onClick={() => setCategoryDialogOpen(true)}
           >
             Add new Category
           </button>
@@ -53,7 +58,7 @@ function App() {
           <button
             type="button"
             className="button"
-            onClick={() => setDialogOpen(true)}
+            onClick={() => setTaskDialogOpen(true)}
           >
             Add a new task
           </button>
@@ -93,17 +98,43 @@ function App() {
           />
         ))}
       </div>
-      <Dialog
-        open={dialogIsOpen}
-        categoryMode={categoryMode}
+
+      {categoryMode && (
+        <div className="toDo">
+          {availableCategories.map((category) => (
+            <Category
+              category={category}
+              onDelete={() =>
+                setAvailableCategories(
+                  availableCategories.filter(
+                    (checkCategory) => checkCategory !== category,
+                  ),
+                )
+              }
+            />
+          ))}
+        </div>
+      )}
+      <TaskDialog
+        open={taskDialogIsOpen}
         onCancel={() => {
-          setDialogOpen(false);
+          setTaskDialogOpen(false);
         }}
         onSave={(newTask) => {
           setMyTasks((tasks) => [...tasks, newTask]);
-          setDialogOpen(false);
+          setTaskDialogOpen(false);
         }}
-      ></Dialog>
+      />
+      <CategoryDialog
+        open={categoryDialogIsOpen}
+        onCancel={() => {
+          setCategoryDialogOpen(false);
+        }}
+        onSave={(newCategory) => {
+          setAvailableCategories((categories) => [...categories, newCategory]);
+          setCategoryDialogOpen(false);
+        }}
+      />
     </>
   );
 }

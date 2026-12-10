@@ -14,7 +14,8 @@
   }
 }
 
-.task {
+.task,
+.category {
   text-align: center;
   margin-left: 5rem;
   margin-top: 2rem;
