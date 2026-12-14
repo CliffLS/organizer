@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getDueDays } from "./dates";
+import { getDueDays } from "../dates";
 
 interface DueDateProps {
   date: Date;

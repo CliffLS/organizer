@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { TaskDialog } from "./TaskDialog";
-import { calculateDate } from "./dates";
+import { calculateDate, getDueTimeInMs } from "../dates";
 import { DueDate } from "./DueDate";
-import type { Category } from "./Category";
+import type { Category } from "./AvailableCategory";
 
 export interface Task {
   name: string;
@@ -20,6 +20,7 @@ interface TaskProps {
   dueDate?: Date;
   onDelete: () => void;
   onUpdate: (task: Task) => void;
+  availableCategories: Category[];
 }
 //Properties klein Typen groß
 
@@ -29,19 +30,31 @@ export function Task({
   isSubtask,
   modifying,
   onUpdate,
+  availableCategories,
 }: TaskProps) {
   const [dialogIsOpen, setDialogOpen] = useState(false);
+
   return (
     <>
       <div className={isSubtask ? "subtask" : "task"}>
         <p className="taskTitle">{task.name}</p>
+        {task.dueDate !== undefined && task.interval !== undefined && (
+          <progress
+            max={1}
+            value={
+              getDueTimeInMs(task.dueDate) /
+              (task.interval * (1000 * 60 * 60 * 24))
+            }
+          />
+        )}
         {task.dueDate !== undefined && <DueDate date={task.dueDate} />}
         <br />
         {task.effort !== undefined && <>for {task.effort} spoons</>}
         <br />
 
-        {task.subtasks.map((subtask) => (
+        {task.subtasks.map((subtask, i) => (
           <Task
+            key={i}
             task={subtask}
             modifying={modifying}
             onUpdate={() => {}}
@@ -53,6 +66,7 @@ export function Task({
                 ),
               });
             }}
+            availableCategories={availableCategories}
             isSubtask
           />
         ))}
@@ -103,6 +117,8 @@ export function Task({
           onUpdate({ ...task, subtasks: [...task.subtasks, newTask] });
           setDialogOpen(false);
         }}
+        availableCategories={availableCategories}
+        isSubtask
       />
     </>
   );

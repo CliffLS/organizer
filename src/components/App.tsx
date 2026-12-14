@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./App.css";
 import { TaskDialog } from "./TaskDialog";
 import { CategoryDialog } from "./CategoryDialog";
-import { Category } from "./Category";
+import { AvailableCategory, type Category } from "./AvailableCategory";
 import { Task } from "./Task";
 
 function App() {
@@ -84,25 +84,30 @@ function App() {
           <br />
         </>
       )}
-      <div className="toDo">
-        {myTasks.map((task) => (
-          <Task
-            task={task}
-            modifying={modifyingMode}
-            onUpdate={(updatedTask) => {
-              setMyTasks(myTasks.map((t) => (t === task ? updatedTask : t)));
-            }}
-            onDelete={() =>
-              setMyTasks(myTasks.filter((checkTask) => checkTask !== task))
-            }
-          />
-        ))}
-      </div>
+      {!categoryMode && (
+        <div className="toDo">
+          {myTasks.map((task, i) => (
+            <Task
+              key={i}
+              task={task}
+              modifying={modifyingMode}
+              onUpdate={(updatedTask) => {
+                setMyTasks(myTasks.map((t) => (t === task ? updatedTask : t)));
+              }}
+              onDelete={() =>
+                setMyTasks(myTasks.filter((checkTask) => checkTask !== task))
+              }
+              availableCategories={availableCategories}
+            />
+          ))}
+        </div>
+      )}
 
       {categoryMode && (
         <div className="toDo">
           {availableCategories.map((category) => (
-            <Category
+            <AvailableCategory
+              key={category.name}
               category={category}
               onDelete={() =>
                 setAvailableCategories(
@@ -124,9 +129,11 @@ function App() {
           setMyTasks((tasks) => [...tasks, newTask]);
           setTaskDialogOpen(false);
         }}
+        availableCategories={availableCategories}
       />
       <CategoryDialog
         open={categoryDialogIsOpen}
+        availableCategories={availableCategories}
         onCancel={() => {
           setCategoryDialogOpen(false);
         }}

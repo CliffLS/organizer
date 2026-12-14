@@ -1,13 +1,16 @@
 export interface Category {
   name: string;
 }
-interface CategoryProps {
+interface AvailableCategoryProps {
   category: Category;
   onDelete: () => void;
 }
-export function Category({ category, onDelete }: CategoryProps) {
+export function AvailableCategory({
+  category,
+  onDelete,
+}: AvailableCategoryProps) {
   return (
-    <div className="category">
+    <div className="availableCategory">
       {category.name}
       <button
         className="button"
